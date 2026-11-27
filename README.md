@@ -6,8 +6,6 @@ The best information is actionable and in the right place at the right time. Thi
 
 ![Device front](photos/device_front.jpeg)
 
-![Device back](photos/device_back.jpeg)
-
 ## Where did the idea come from?
 
 To give credit where it's due, it was inspired after seeing a similar project  [coppermilk/wiener_linien_esp32_monitor](https://github.com/coppermilk/wiener_linien_esp32_monitor). This project differentiates itself through using an e-ink display for lower power consumption, using a display format that I found more functional, and writing the firmware in Rust.
@@ -27,6 +25,8 @@ ESP32 chips are either RISC-V or Xtensa instruction sets. The ESP32-C6 is RISC-V
 Neither the development board nor the display have any mounting holes, which is mildly annoying. I 3D printed a box with the exact dimensions to fit the display snugly using a Bambu Lab P2S, with a dab of glue to hold it on. I just tucked the development board behind it with a little tape.
 
 The .3mf file for the case is in 3d_printed_box.3mf.
+
+![Device back](photos/device_back.jpeg)
 
 ## How do you wire the display to the ESP32 board?
 
