@@ -1,0 +1,4 @@
+# Host toolchain for core/ (firmware/ has its own).
+[toolchain]
+channel    = "stable"
+components = ["rustfmt", "clippy", "llvm-tools"]

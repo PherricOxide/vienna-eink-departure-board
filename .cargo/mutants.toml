@@ -1,0 +1,18 @@
+# cargo-mutants: mutate only the hardware-independent core; its tests are the
+# ones that must notice. (firmware/ is hardware glue.)
+examine_globs = ["core/src/**/*.rs"]
+test_package  = ["departure-board-core"]
+# Mutants that make a loop endless and can only time out: constant `advance`
+# never ends the title-growing loop in title_fits_exactly_while_within_room,
+# `displayed_line_len -> 0` never ends draw_wrapped, and a complete_body that
+# never sees the end of a body never ends read_body's loop.
+#
+# Mutants only the device and the live API test can notice: the fetch
+# buffer sizes (the only operators in https.rs outside a function).
+exclude_re = [
+  "replace advance -> i32 with (0|1|-1)$",
+  "replace displayed_line_len -> usize with 0$",
+  "replace complete_body -> .* with Ok\\(None\\)$",
+  "replace match guard eof with false in complete_body$",
+  "https\\.rs:\\d+:\\d+: replace [+*] with [-+*/]$",
+]

@@ -1,0 +1,3 @@
+# The TLS handshake (embedded-tls + p256) and its async state need ~20 KB;
+# the main stack is far larger. Flag anything well beyond that.
+stack-size-threshold = 32768

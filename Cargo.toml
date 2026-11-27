@@ -1,0 +1,18 @@
+[workspace]
+resolver = "3"
+members  = ["core"]
+# firmware targets riscv32imac-unknown-none-elf with its own .cargo/config.toml;
+# build it from inside firmware/.
+exclude  = ["firmware"]
+
+[workspace.package]
+edition      = "2024"
+rust-version = "1.95"
+license      = "MIT"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+# pedantic findings are errors in every `cargo clippy` run
+pedantic = { level = "deny", priority = -1 }

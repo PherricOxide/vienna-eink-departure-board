@@ -1,0 +1,23 @@
+# Site configuration, compiled into the firmware at build time.
+#
+#   cp config.example.toml config.toml    # then edit config.toml
+#
+# config.toml is gitignored, so your Wi-Fi password stays out of git. Every
+# key is required; the build checks each value and names the bad one.
+
+[wifi]
+ssid     = "your-network"   # 1-32 bytes
+password = "your-password"  # 8-64 bytes (WPA2)
+
+# Which departures to show. Find stop IDs with:
+#   scripts/find-stop.sh <stop name>
+[stop]
+title  = "U1 Stephansplatz" # header text (must fit beside the clock)
+line   = "U1"               # transit line (bus, tram, U-Bahn) as the API spells it
+stopId = [4111, 4118]       # 1-2 stop IDs ("RBL" numbers), usually one per direction
+
+[api]
+url = "https://www.wienerlinien.at/ogd_realtime/monitor"  # https only; stopId=… is appended
+
+[ntp]
+server = "pool.ntp.org"
